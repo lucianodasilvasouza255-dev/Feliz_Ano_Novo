@@ -1,0 +1,277 @@
+/* CONFIGURACOES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080018;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* UNIVERSO */
+
+.universo {
+    width: 100%;
+    min-height: 100vh;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            #000000,
+            #000000 55%,
+            #000000
+        );
+}
+
+/* CONTEUDO */
+
+.conteudo {
+    position: relative;
+    z-index: 5;
+
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 55px);
+    color: #f1d6ff;
+
+    text-shadow:
+        0 0 10px #e9ff26,
+        0 0 25px #d4f020;
+}
+
+.conteudo > p {
+    margin-top: 20px;
+    color: #e8d5ff;
+    font-size: 18px;
+}
+
+/* ESTRELAS */
+
+.estrelas {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 70% 20%, white, transparent),
+        radial-gradient(3px 3px at 40% 80%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(2px 2px at 10% 70%, white, transparent),
+        radial-gradient(3px 3px at 60% 50%, white, transparent);
+
+    background-size: 300px 300px;
+
+    animation: brilhar 4s infinite alternate;
+}
+
+@keyframes brilhar {
+
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+/* LUA */
+
+.lua {
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    top: 12%;
+    right: 15%;
+
+    border-radius: 50%;
+
+    background: #f5e6ff;
+
+    box-shadow:
+        0 0 20px #fffeb3,
+        0 0 50px #faff5c,
+        0 0 90px #f8ff24;
+}
+
+/* PLANETAS */
+
+.planeta {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.planeta-1 {
+    width: 65px;
+    height: 65px;
+
+    background: linear-gradient(
+        135deg,
+        #ffd98c,
+        #f4ff2c
+    );
+
+    left: 12%;
+    top: 25%;
+
+    box-shadow: 0 0 30px #f9ff4d;
+}
+
+.planeta-2 {
+    width: 35px;
+    height: 35px;
+
+    background: linear-gradient(
+        135deg,
+        #ffeca0,
+        #a6a821
+    );
+
+    right: 20%;
+    bottom: 18%;
+
+    box-shadow: 0 0 25px #f9ff55;
+}
+
+/* CONTAGEM REGRESSIVA */
+
+.contagem {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-top: 40px;
+}
+
+.tempo {
+    width: 85px;
+    padding: 15px 5px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 249, 160, 0.5);
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 15px rgba(255, 248, 38, 0.3);
+
+    backdrop-filter: blur(8px);
+}
+
+.tempo span {
+    display: block;
+
+    font-size: 30px;
+    font-weight: bold;
+
+    color: #feffc8;
+}
+
+.tempo small {
+    color: #fff6b4;
+    font-size: 12px;
+}
+
+/* MENSAGEM */
+
+#mensagem {
+    margin-top: 30px;
+    color: #fffed6;
+    font-size: 16px;
+}
+
+/* BOTAO DA SURPRESA */
+
+.botao-surpresa {
+    display: inline-block;
+
+    margin-top: 30px;
+    padding: 15px 30px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #f0df20,
+        #e6ef46
+    );
+
+    border: 1px solid #fff7b3;
+    border-radius: 30px;
+
+    box-shadow:
+        0 0 15px #f0e220,
+        0 0 30px rgba(255, 212, 38, 0.4);
+
+    transition: 0.3s;
+}
+
+.botao-surpresa:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 25px #e9ef46,
+        0 0 45px #f0d420;
+}
+
+/* CANVAS DOS FOGOS */
+
+#fogos {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 4;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+
+    .contagem {
+        gap: 8px;
+    }
+
+    .tempo {
+        width: 72px;
+        padding: 12px 4px;
+    }
+
+    .tempo span {
+        font-size: 25px;
+    }
+
+    .lua {
+        width: 65px;
+        height: 65px;
+
+        top: 8%;
+        right: 8%;
+    }
+
+}
